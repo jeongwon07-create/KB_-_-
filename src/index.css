@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* 클래스 기반 다크모드 (Context7 Tailwind v4 권장) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-kb-yellow: #ffbc00;
+  --color-kb-yellow-dark: #e6a800;
+  --color-kb-header: #1a1a1a;
+  --color-kb-dark: #1a1a1a;
+  --color-kb-muted: #6b6b6b;
+  --color-kb-surface: #ffffff;
+  --color-kb-bg: #f3f4f6;
+  --color-kb-border: #e5e7eb;
+  --color-kb-danger: #dc2626;
+  --color-kb-danger-bg: #fef2f2;
+  --color-kb-input: #ffffff;
+  --font-sans: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* 다크모드 토큰 재정의 — 유틸리티가 CSS 변수를 참조하므로 전역 전환됨 */
+.dark {
+  --color-kb-dark: #f3f4f6;
+  --color-kb-muted: #9ca3af;
+  --color-kb-surface: #1e293b;
+  --color-kb-bg: #0f172a;
+  --color-kb-border: #334155;
+  --color-kb-danger: #f87171;
+  --color-kb-danger-bg: #450a0a;
+  --color-kb-input: #0f172a;
+  --color-kb-header: #020617;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--color-kb-bg);
+  color: var(--color-kb-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
